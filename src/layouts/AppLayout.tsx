@@ -10,6 +10,7 @@ import { DesktopFooter } from "@/components/navigation/DesktopFooter";
 import { ScrollToTop } from "@/components/common/ScrollToTop";
 import { NotificationToast } from "@/components/common/NotificationToast";
 import { LoadingState } from "@/components/common/LoadingState";
+import { RouteSeo } from "@/components/common/RouteSeo";
 import { useAuthStore } from "@/stores/authStore";
 import { useNotificationSSE } from "@/hooks/useNotificationSSE";
 import { useFCMPush } from "@/hooks/useFCMPush";
@@ -76,6 +77,7 @@ export function AppLayout() {
       )}
 
       <ScrollToTop />
+      <RouteSeo />
       <NotificationToast notification={realtimeNotification} />
       <Navbar />
       <CompactWebHeader />

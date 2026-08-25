@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from "react-router";
+import { createBrowserRouter } from "react-router";
 import { lazy, Suspense, type ReactNode } from "react";
 import { AppLayout } from "@/layouts/AppLayout";
 import { AuthLayout } from "@/layouts/AuthLayout";
@@ -36,6 +36,7 @@ const VerifyUnivPage = lazy(() => import("@/pages/mypage/VerifyUniv"));
 const MyPageChatsPage = lazy(() => import("@/pages/mypage/Chats"));
 const PrivacyPage = lazy(() => import("@/pages/legal/PrivacyPage"));
 const TosPage = lazy(() => import("@/pages/legal/TosPage"));
+const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 
 function LazyRoute({ children }: { children: ReactNode }) {
   return <Suspense fallback={<LoadingState />}>{children}</Suspense>;
@@ -171,6 +172,7 @@ export const router = createBrowserRouter([
           },
         ],
       },
+      { path: "*", element: lazyRoute(<NotFoundPage />) },
     ],
   },
   {
@@ -197,9 +199,5 @@ export const router = createBrowserRouter([
   {
     path: "/auth/callback",
     element: lazyRoute(<AuthCallbackPage />),
-  },
-  {
-    path: "*",
-    element: <Navigate to="/" replace />,
   },
 ]);

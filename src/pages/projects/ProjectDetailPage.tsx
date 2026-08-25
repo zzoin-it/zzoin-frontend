@@ -6,6 +6,7 @@ import { Button } from "@/components/common/Button";
 import { Avatar } from "@/components/common/Avatar";
 import { LoadingState } from "@/components/common/LoadingState";
 import { PageHeader } from "@/components/common/PageHeader";
+import { Seo, SITE_URL } from "@/components/common/Seo";
 import { ApplyModal } from "@/components/project/ApplyModal";
 import { getProjectById } from "@/api/projects";
 import { getChatRooms } from "@/api/chat";
@@ -45,12 +46,26 @@ export default function ProjectDetailPage() {
   });
 
   if (isLoading) {
-    return <LoadingState />;
+    return (
+      <>
+        <Seo
+          title="프로젝트 상세 | Zzoin"
+          description="Zzoin 프로젝트 상세 정보를 불러오고 있습니다."
+          noIndex
+        />
+        <LoadingState />
+      </>
+    );
   }
 
   if (!project) {
     return (
       <div className="mx-auto w-full max-w-[1440px] px-5 py-6 md:px-8 lg:px-[120px] native:px-8">
+        <Seo
+          title="프로젝트를 찾을 수 없습니다 | Zzoin"
+          description="요청하신 프로젝트를 찾을 수 없습니다."
+          noIndex
+        />
         <PageHeader title="프로젝트 상세" backTo="/projects" className="mb-2" />
         <p className="py-10 font-regular text-[16px] text-grey6">프로젝트를 찾을 수 없습니다.</p>
       </div>
@@ -131,6 +146,35 @@ export default function ProjectDetailPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1440px] px-5 py-6 md:px-8 lg:px-[120px] native:px-8">
+      <Seo
+        title={project.title}
+        description={project.description}
+        canonicalPath={`/projects/${project.id}`}
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "홈",
+              item: `${SITE_URL}/`,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "프로젝트",
+              item: `${SITE_URL}/projects`,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: project.title,
+              item: `${SITE_URL}/projects/${project.id}`,
+            },
+          ],
+        }}
+      />
       <PageHeader title="프로젝트 상세" backTo="/projects" className="mb-2" />
 
       <div className="flex flex-col gap-6 border-b border-grey3 py-6 md:flex-row md:items-start md:gap-8 md:py-10 lg:items-end lg:justify-between native:flex-col native:items-stretch">

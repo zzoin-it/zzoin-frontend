@@ -6,6 +6,7 @@ import { Button } from "@/components/common/Button";
 import { Avatar } from "@/components/common/Avatar";
 import { LoadingState } from "@/components/common/LoadingState";
 import { PageBackButton } from "@/components/common/PageBackButton";
+import { Seo } from "@/components/common/Seo";
 import { CommunityActionMenu } from "@/components/community/CommunityActionMenu";
 import {
   getPostById,
@@ -320,12 +321,26 @@ export default function CommunityDetailPage() {
   };
 
   if (loading) {
-    return <LoadingState />;
+    return (
+      <>
+        <Seo
+          title="커뮤니티 게시글 | Zzoin"
+          description="Zzoin 커뮤니티 게시글을 불러오고 있습니다."
+          noIndex
+        />
+        <LoadingState />
+      </>
+    );
   }
 
   if (postQuery.isError) {
     return (
       <div className="flex min-h-[50dvh] flex-col items-center justify-center gap-4 px-5 text-center">
+        <Seo
+          title="커뮤니티 게시글 | Zzoin"
+          description="Zzoin 커뮤니티 게시글을 불러오지 못했습니다."
+          noIndex
+        />
         <p className="font-medium text-[15px] text-grey7">게시글을 불러오지 못했습니다.</p>
         <Button variant="outline" onClick={() => void postQuery.refetch()}>
           <RotateCcw className="h-4 w-4" aria-hidden />
@@ -338,6 +353,11 @@ export default function CommunityDetailPage() {
   if (!post) {
     return (
       <div className="mx-auto w-full max-w-[1440px] px-5 py-10 md:px-8 lg:px-[120px]">
+        <Seo
+          title="게시글을 찾을 수 없습니다 | Zzoin 커뮤니티"
+          description="요청하신 커뮤니티 게시글을 찾을 수 없습니다."
+          noIndex
+        />
         <p className="font-regular text-[16px] text-grey6">게시글을 찾을 수 없습니다.</p>
       </div>
     );
@@ -492,6 +512,13 @@ export default function CommunityDetailPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1440px] px-5 py-6 md:px-8 lg:px-[120px]">
+      <Seo
+        title={`${post.title} | Zzoin 커뮤니티`}
+        description={post.content}
+        canonicalPath={`/community/${post.id}`}
+        noIndex
+        type="article"
+      />
       <div className="mx-auto w-full max-w-[960px]">
         <div className="mb-4 flex items-center gap-3 md:mb-5">
           <PageBackButton fallbackTo="/community" label="커뮤니티로 돌아가기" className="-ml-2" />

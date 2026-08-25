@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useAuthStore } from "@/stores/authStore";
+import { Seo } from "@/components/common/Seo";
 
 export default function AuthCallbackPage() {
   const navigate = useNavigate();
@@ -32,6 +33,11 @@ export default function AuthCallbackPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-bg">
+      <Seo
+        title="로그인 처리 중 | Zzoin"
+        description="소셜 로그인 정보를 확인하고 있습니다."
+        noIndex
+      />
       <p className="font-regular text-[16px] text-grey6">로그인 처리 중...</p>
     </div>
   );
