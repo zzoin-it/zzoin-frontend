@@ -7,6 +7,7 @@ import {
 } from "react";
 import { App } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
+import { useNavigate } from "react-router";
 import {
   ChevronRight,
   Copyright,
@@ -24,13 +25,13 @@ interface UsageGuideModalProps {
   onClose: () => void;
 }
 
-const inactiveMenus = [
-  { label: "개인정보 처리방침", icon: ShieldCheck },
-  { label: "서비스 이용약관", icon: FileText },
-  { label: "문의하기", icon: Mail },
+const legalMenus = [
+  { label: "개인정보 처리방침", icon: ShieldCheck, to: "/privacy" },
+  { label: "서비스 이용약관", icon: FileText, to: "/tos" },
 ];
 
 export function UsageGuideModal({ isOpen, onClose }: UsageGuideModalProps) {
+  const navigate = useNavigate();
   const [appVersion, setAppVersion] = useState<string | null>(null);
   const [sheetEntered, setSheetEntered] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
@@ -184,16 +185,19 @@ export function UsageGuideModal({ isOpen, onClose }: UsageGuideModalProps) {
         </div>
 
         <div className="py-2">
-          {inactiveMenus.map((menu) => {
+          {legalMenus.map((menu) => {
             const Icon = menu.icon;
             return (
               <button
-                key={menu.label}
+                key={menu.to}
                 type="button"
-                disabled
-                className="flex min-h-14 w-full cursor-default items-center gap-3 rounded-tag px-2 text-left"
+                onClick={() => {
+                  onClose();
+                  navigate(menu.to);
+                }}
+                className="flex min-h-14 w-full items-center gap-3 rounded-tag px-2 text-left transition-colors hover:bg-grey1"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-grey1 text-grey6">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-primary-light text-primary">
                   <Icon className="h-4.5 w-4.5" aria-hidden />
                 </span>
                 <span className="flex-1 font-medium text-[15px] text-grey9">{menu.label}</span>
@@ -201,6 +205,18 @@ export function UsageGuideModal({ isOpen, onClose }: UsageGuideModalProps) {
               </button>
             );
           })}
+
+          <button
+            type="button"
+            disabled
+            className="flex min-h-14 w-full cursor-default items-center gap-3 rounded-tag px-2 text-left"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-grey1 text-grey6">
+              <Mail className="h-4.5 w-4.5" aria-hidden />
+            </span>
+            <span className="flex-1 font-medium text-[15px] text-grey9">문의하기</span>
+            <ChevronRight className="h-4 w-4 text-grey5" aria-hidden />
+          </button>
 
           <a
             href="https://github.com/zzoin-me"

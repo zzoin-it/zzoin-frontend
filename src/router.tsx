@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from "react-router";
 import { lazy, Suspense, type ReactNode } from "react";
 import { AppLayout } from "@/layouts/AppLayout";
 import { AuthLayout } from "@/layouts/AuthLayout";
+import { LegalLayout } from "@/layouts/LegalLayout";
 import { MyPageLayout } from "@/layouts/MyPageLayout";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { LoadingState } from "@/components/common/LoadingState";
@@ -33,6 +34,8 @@ const ReviewWritePage = lazy(() => import("@/pages/mypage/ReviewWrite"));
 const MyPageNotificationsPage = lazy(() => import("@/pages/mypage/Notifications"));
 const VerifyUnivPage = lazy(() => import("@/pages/mypage/VerifyUniv"));
 const MyPageChatsPage = lazy(() => import("@/pages/mypage/Chats"));
+const PrivacyPage = lazy(() => import("@/pages/legal/PrivacyPage"));
+const TosPage = lazy(() => import("@/pages/legal/TosPage"));
 
 function LazyRoute({ children }: { children: ReactNode }) {
   return <Suspense fallback={<LoadingState />}>{children}</Suspense>;
@@ -182,6 +185,13 @@ export const router = createBrowserRouter([
         element: <ProtectedRoute />,
         children: [{ path: "/onboarding", element: lazyRoute(<OnboardingPage />) }],
       },
+    ],
+  },
+  {
+    element: <LegalLayout />,
+    children: [
+      { path: "/privacy", element: lazyRoute(<PrivacyPage />) },
+      { path: "/tos", element: lazyRoute(<TosPage />) },
     ],
   },
   {

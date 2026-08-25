@@ -1,6 +1,10 @@
 import { Copyright } from "lucide-react";
+import { Link } from "react-router";
 
-const inactiveLinks = ["개인정보 처리방침", "서비스 이용약관", "문의하기"];
+const legalLinks = [
+  { label: "개인정보 처리방침", to: "/privacy" },
+  { label: "서비스 이용약관", to: "/tos" },
+];
 
 export function DesktopFooter() {
   return (
@@ -12,16 +16,22 @@ export function DesktopFooter() {
         </div>
 
         <nav aria-label="서비스 안내" className="flex flex-wrap items-center justify-end gap-1">
-          {inactiveLinks.map((label) => (
-            <button
-              key={label}
-              type="button"
-              disabled
-              className="min-h-10 cursor-default rounded-tag px-3 font-medium text-[13px] text-grey6"
+          {legalLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="inline-flex min-h-10 items-center rounded-tag px-3 font-medium text-[13px] text-grey7 transition-colors hover:bg-grey2 hover:text-grey9"
             >
-              {label}
-            </button>
+              {link.label}
+            </Link>
           ))}
+          <button
+            type="button"
+            disabled
+            className="min-h-10 cursor-default rounded-tag px-3 font-medium text-[13px] text-grey6"
+          >
+            문의하기
+          </button>
           <a
             href="https://github.com/zzoin-me"
             target="_blank"
